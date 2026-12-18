@@ -1,4 +1,4 @@
-const CACHE = "dgbn-card-v2";
+const CACHE = "dgbn-card-v3";
 
 const ASSETS = [
   "./",
@@ -21,7 +21,10 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.delete("dgbn-card-v1").then(() => self.clients.claim()));
+  event.waitUntil(
+    Promise.all(["dgbn-card-v1", "dgbn-card-v2"].map(name => caches.delete(name)))
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener("fetch", event => {
