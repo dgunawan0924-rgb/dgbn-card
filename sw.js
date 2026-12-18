@@ -1,43 +1,52 @@
-const CACHE = "dgbn-card-v1";
+const CACHE = "dgbn-card-v2";
 
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./Danni_Gunawan.vcf"
 ];
+const scope = self.registration.scope;
+const page = new URL("./index.html", scope).href;
+const assetUrls = new Set(ASSETS.map(asset => new URL(asset, scope).href));
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(ASSETS))
+    caches.open(CACHE)
+      .then(cache => cache.addAll(ASSETS.map(asset => new Request(asset, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
   );
-
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(caches.delete("dgbn-card-v1").then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
+  const url = new URL(event.request.url);
+  url.search = "";
+  if (!assetUrls.has(url.href)) return;
 
-      return fetch(event.request)
-        .then(response => {
-          const copy = response.clone();
+  if (event.request.mode === "navigate" && (url.href === scope || url.href === page)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      let response;
+      try {
+        response = await fetch(event.request, { cache: "no-cache" });
+      } catch {
+        return cache.match(page);
+      }
+      if (response.ok) await cache.put(page, response.clone()).catch(() => {});
+      return response;
+    })());
+    return;
+  }
 
-          caches.open(CACHE).then(cache => {
-            cache.put(event.request, copy);
-          });
-
-          return response;
-        })
-        .catch(() => caches.match("./index.html"));
-    })
-  );
+  event.respondWith(caches.open(CACHE)
+    .then(cache => cache.match(event.request))
+    .then(cached => cached || fetch(event.request)));
 });

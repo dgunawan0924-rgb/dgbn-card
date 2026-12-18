@@ -33,6 +33,8 @@ h1{font-size:clamp(44px,7vw,78px);line-height:.92;margin:18px 0 10px;letter-spac
 .service{display:flex;align-items:center;gap:13px;padding:16px 4px;border-bottom:1px solid var(--line)}
 .ico{width:34px;height:34px;border:1px solid #70521f;border-radius:50%;display:grid;place-items:center;color:var(--gold2);flex:0 0 34px}
 .service b{display:block;font-size:14px}.service small{display:block;color:#969087;font-size:11px;margin-top:3px;line-height:1.4}.arrow{margin-left:auto;color:var(--gold2);font-size:23px}
+.service-link{color:var(--text);text-decoration:none}
+.service-link:hover,.service-link:focus-visible{background:#151108;color:var(--gold2)}
 .section{padding:28px 34px;border-top:1px solid #292218}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .info{padding:20px;border:1px solid #302719;border-radius:18px;background:#090909}
@@ -40,8 +42,10 @@ h1{font-size:clamp(44px,7vw,78px);line-height:.92;margin:18px 0 10px;letter-spac
 .info p{margin:7px 0;color:#c8c3ba;font-size:13px;line-height:1.5}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:13px;border:1px solid #755722;background:linear-gradient(180deg,#17130a,#0b0a08);color:#f6e6bd;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.3px;transition:.2s}
-.btn:hover{transform:translateY(-2px);border-color:var(--gold2);box-shadow:0 10px 30px rgba(213,166,58,.12)}
+.btn:hover,.btn:focus-visible{border-color:var(--gold2);box-shadow:0 10px 30px rgba(213,166,58,.12)}
+button.btn{cursor:pointer}.share-status{color:var(--muted);font-size:12px}.share-status:empty{margin:0}
 .qrrow{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+.qrrow a{color:inherit;overflow-wrap:anywhere}
 .qr{width:150px;height:150px;border-radius:14px;background:#fff;padding:7px}
 .footer{padding:20px 34px;color:#777166;font-size:11px;text-align:center;border-top:1px solid #242018}
 @media(max-width:800px){.top{grid-template-columns:1fr}.hero{min-height:650px}.panel{border-left:0;border-top:1px solid #2b2417}.actions{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
@@ -79,6 +83,9 @@ h1{font-size:clamp(44px,7vw,78px);line-height:.92;margin:18px 0 10px;letter-spac
 <div class="tagline">Strategy. Network.<br><span class="nameGold">Execution. Growth.</span></div>
 <p class="copy">Menghubungkan kebutuhan bisnis, profesional, partner, dan peluang pertumbuhan melalui strategi, eksekusi, HR, corporate services, dan partnership.</p>
 <div class="services"><div class="service"><span class="ico">✦</span><div><b>Business Consulting</b><small>Strategi bisnis, analisis pasar, model bisnis &amp; pengembangan.</small></div><span class="arrow">›</span></div><div class="service"><span class="ico">✦</span><div><b>HRGA Consulting</b><small>HR operations, payroll, HRIS, GA &amp; compliance.</small></div><span class="arrow">›</span></div><div class="service"><span class="ico">✦</span><div><b>Corporate &amp; Licensing</b><small>Pendirian perusahaan, perizinan &amp; legalitas korporasi.</small></div><span class="arrow">›</span></div><div class="service"><span class="ico">✦</span><div><b>Immigration &amp; Maritime</b><small>Visa, KITAS, paspor &amp; kebutuhan maritim.</small></div><span class="arrow">›</span></div><div class="service"><span class="ico">✦</span><div><b>Investment &amp; Partnership</b><small>Kemitraan strategis, investor &amp; peluang kolaborasi.</small></div><span class="arrow">›</span></div></div>
+<a class="service service-link" href="https://ariondigital-ai.ariondigital1.workers.dev/beranda" target="_blank" rel="noopener noreferrer">
+<span class="ico" aria-hidden="true">✧</span><span><b>Ariondigital1 AI</b><small>Platform AI untuk bisnis, asisten AI, dan otomatisasi kerja.</small></span><span class="arrow" aria-hidden="true">↗</span>
+</a>
 </section>
 </div>
 <section class="section">
@@ -99,20 +106,47 @@ h1{font-size:clamp(44px,7vw,78px);line-height:.92;margin:18px 0 10px;letter-spac
 <div class="eyebrow">Get In Touch</div>
 <div class="actions">
 <a class="btn" href="https://wa.me/6285280000916" target="_blank">◉ WhatsApp</a>
-<a class="btn" href="https://dgunawan0924-rgb.github.io/dg-business-network/" target="_blank">◈ Website</a>
+<a class="btn" href="https://dgunawan0924-rgb.github.io/dg-business-network/" target="_blank" rel="noopener noreferrer">◈ Situs DGBN</a>
 <a class="btn" href="https://www.linkedin.com/in/danni-gunawan-a3391838b" target="_blank">in LinkedIn</a>
 <a class="btn" href="https://t.me/BgDGN1" target="_blank">➤ Telegram</a>
 <a class="btn" href="Danni_Gunawan.vcf" download>▣ Save Contact</a>
-<button class="btn" onclick="navigator.share ? navigator.share({{title:'Danni Gunawan — DGBN',url:location.href}}) : navigator.clipboard.writeText(location.href)">↗ Share Card</button>
-</div></section>
+<button class="btn" type="button" id="share-card">↗ Share Card</button>
+</div>
+<p class="share-status" role="status" id="share-status"></p>
+</section>
 <section class="section"><div class="qrrow">
 <img class="qr" src="data:image/png;base64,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" alt="QR Code kontak Danni Gunawan">
 <div><div class="eyebrow">Scan to Save</div><h2 style="margin:7px 0;font-size:25px">Connect · Collaborate · Grow</h2>
 <p class="copy">Scan QR untuk menyimpan kontak Danni Gunawan ke perangkat Anda.</p>
-<p class="copy"><b>Business:</b> info@dgbn.co.id · <b>Personal:</b> dgunawan0924@gmail.com<br><b>WhatsApp:</b> +62 852 8000 0916</p></div>
+<p class="copy"><b>Business:</b> <a href="mailto:info@dgbn.co.id">info@dgbn.co.id</a> · <b>Personal:</b> <a href="mailto:dgunawan0924@gmail.com">dgunawan0924@gmail.com</a><br><b>WhatsApp:</b> +62 852 8000 0916</p></div>
 </div></section>
 <div class="footer">© 2026 DGBN — DG Business Network & Consulting · Jakarta, Indonesia</div>
 </div></div>
 
 
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));}</script></body></html>
+<script>
+const shareStatus = document.getElementById('share-status');
+document.getElementById('share-card').addEventListener('click', async () => {
+  shareStatus.textContent = '';
+  const card = { title: document.title, url: location.href };
+  if (navigator.share) {
+    try {
+      await navigator.share(card);
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(card.url);
+    shareStatus.textContent = 'Tautan kartu disalin.';
+  } catch {
+    shareStatus.textContent = 'Salin tautan kartu dari bilah alamat browser.';
+  }
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
+}
+</script>
+</body></html>
